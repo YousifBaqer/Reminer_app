@@ -5,10 +5,8 @@ permissions:
   pages: write
   id-token: write
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -21,4 +19,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: reminder_app/build/web
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - run: sleep 30
       - uses: actions/deploy-pages@v4
